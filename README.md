@@ -48,7 +48,7 @@ public/        images/ (logo only), favicons, og-default.jpg, CNAME, robots.txt,
 
 GitHub Pages has no server, so submissions go through [Formspree](https://formspree.io).
 The form's endpoint is `formEndpoint` in `src/data/site.ts`
-(`https://formspree.io/f/xpprwrpz`). **Which inbox receives submissions is set on that form in
+(`https://formspree.io/f/maejnjod`). **Which inbox receives submissions is set on that form in
 the Formspree dashboard**, so changing the recipient needs no code change. A destination
 address has to be verified in Formspree (one-time link sent to that inbox) before it can be
 selected. The free plan allows 50 submissions a month.
