@@ -60,7 +60,7 @@ from spam scrapers; set it as `PUBLIC_FORM_ENDPOINT` to use it.
 | `PUBLIC_FORM_ENDPOINT` | Behaviour |
 |---|---|
 | empty (default) | `fetch` POST to `https://formsubmit.co/ajax/rdairway@gmail.com`, inline success / error message. |
-| any URL (FormSubmit alias, Formspree, …) | Same, posted to that URL instead. |
+| any URL (FormSubmit alias, Formspree, …) | Same, posted to that URL instead. A `https://formspree.io/f/<id>` URL switches the spam trap to Formspree's `_gotcha` field and drops the FormSubmit-only fields. |
 | `mailto` | Submitting opens the visitor's email app with a pre-filled message to rdairway@gmail.com. |
 
 Locally: copy `.env.example` to `.env` and set the value. In CI: add a repository

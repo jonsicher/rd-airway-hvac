@@ -1,5 +1,7 @@
 ---
 // Contact form for a static site (docs/PLAN.md §6).
+// Formspree (https://formspree.io) is supported too: set PUBLIC_FORM_ENDPOINT to the form's
+// https://formspree.io/f/<id> URL and the FormSubmit-only fields are left out.
 // Default: POST via fetch to FormSubmit (https://formsubmit.co), which emails each
 // submission to site.email (rdairway@gmail.com). No account needed; the first
 // submission from the live site triggers a one-time activation email to that inbox.
@@ -22,6 +24,9 @@ const {
 } = Astro.props;
 
 const endpoint = endpointProp === 'mailto' ? '' : endpointProp;
+const isFormspree = endpoint.includes('formspree.io');
+// Honeypot field name: Formspree uses _gotcha, FormSubmit uses _honey.
+const honeyName = isFormspree ? '_gotcha' : '_honey';
 const options = ['I am a potential customer.', 'I am a current customer.', "I'm neither."];
 const input =
   'mt-2 block w-full rounded-xl border border-line-200 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-600/80 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-red-600';
@@ -68,12 +73,16 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
     </div>
 
     <input type="hidden" name="_subject" value="Website request" />
-    <input type="hidden" name="_template" value="table" />
-    <input type="hidden" name="_next" value={new URL('/contact-us/?sent=1', Astro.site).href} />
-    <input type="hidden" name="_captcha" value="false" />
+    {!isFormspree && (
+      <>
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value={new URL('/contact-us/?sent=1', Astro.site).href} />
+        <input type="hidden" name="_captcha" value="false" />
+      </>
+    )}
     <div class="hidden" aria-hidden="true">
       <label for="cf-honey">Leave this field empty</label>
-      <input id="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+      <input id="cf-honey" type="text" name={honeyName} tabindex="-1" autocomplete="off" />
     </div>
 
     <div class="sm:col-span-2">
@@ -143,7 +152,7 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
       e.preventDefault();
       status.replaceChildren();
       if (!validate()) return;
-      if (field('_honey').value) return; // bot
+      if ((document.getElementById('cf-honey') as HTMLInputElement).value) return; // bot
 
       const name = field('name').value.trim();
       field('_subject').value = `Website request from ${name}`;
