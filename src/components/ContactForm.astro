@@ -101,7 +101,10 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
   </template>
   <template id="cf-error">
     <div class="rounded-xl border border-red-600/30 bg-red-600/5 p-4 text-ink-900" role="alert">
-      Sorry, something went wrong sending your request. Please try again or call <a href={telHref} class="font-semibold">{site.phoneDisplay}</a>.
+      Sorry, something went wrong sending your request. You can send it by email instead — your message is already filled in — or call <a href={telHref} class="font-semibold">{site.phoneDisplay}</a>.
+      <div class="mt-4">
+        <Button href={`mailto:${site.email}`} variant="secondary" icon="mail" data-mailto-fallback class="w-full sm:w-auto">Send it by email instead</Button>
+      </div>
     </div>
   </template>
 </div>
@@ -157,7 +160,8 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
       const name = field('name').value.trim();
       field('_subject').value = `Website request from ${name}`;
 
-      if (!endpoint) {
+      // mailto: link to the business with the visitor's request pre-filled.
+      const mailtoHref = () => {
         const body = [
           `Name: ${name}`,
           `Email: ${field('email').value.trim()}`,
@@ -166,7 +170,11 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
           '',
           field('message').value.trim(),
         ].join('\n');
-        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Website request from ${name}`)}&body=${encodeURIComponent(body)}`;
+        return `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Website request from ${name}`)}&body=${encodeURIComponent(body)}`;
+      };
+
+      if (!endpoint) {
+        window.location.href = mailtoHref();
         return;
       }
 
@@ -180,8 +188,13 @@ const err = 'mt-1.5 text-sm font-medium text-red-600';
         if (data.success === false || data.success === 'false') throw new Error(data.message || 'rejected');
         form.reset();
         show('cf-success');
-      } catch {
+      } catch (err) {
+        console.error('Contact form: sending failed', err);
+        // Backup: let the visitor send the same request from their own email app.
+        // The form is only reset on success, so this carries what they typed.
+        const href = mailtoHref();
         show('cf-error');
+        status.querySelector<HTMLAnchorElement>('[data-mailto-fallback]')?.setAttribute('href', href);
       } finally {
         submit.disabled = false;
         submit.removeAttribute('aria-busy');
