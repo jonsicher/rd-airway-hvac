@@ -46,21 +46,23 @@ public/        images/ (logo only), favicons, og-default.jpg, CNAME, robots.txt,
 
 ## Contact form
 
-GitHub Pages has no server, so submissions go through [FormSubmit](https://formsubmit.co)
-(free, no account), which emails each one to **rdairway@gmail.com** with the customer's
-address set as reply-to.
+GitHub Pages has no server, so submissions go through [Formspree](https://formspree.io).
+The form's endpoint is `formEndpoint` in `src/data/site.ts`
+(`https://formspree.io/f/xpprwrpz`). **Which inbox receives submissions is set on that form in
+the Formspree dashboard**, so changing the recipient needs no code change. A destination
+address has to be verified in Formspree (one-time link sent to that inbox) before it can be
+selected. The free plan allows 50 submissions a month.
 
-**One-time activation:** after the site is live, submit the form once from
-https://rdairwayhvac.com/contact-us/. FormSubmit sends an "Activate Form" email to
-rdairway@gmail.com; click the button in it. Until then submissions are not delivered (the
-form shows an error and asks visitors to call). Optionally, FormSubmit's activation email
-gives a random alias (e.g. `https://formsubmit.co/ajax/abc123…`) that hides the email address
-from spam scrapers; set it as `PUBLIC_FORM_ENDPOINT` to use it.
+If sending fails (service down, rejected, offline), the error message offers a
+**"Send it by email instead"** button that opens the visitor's email app with their request
+pre-filled, addressed to `site.email` (rdairway@gmail.com).
+
+(The site previously used FormSubmit, which went down in December 2026.)
 
 | `PUBLIC_FORM_ENDPOINT` | Behaviour |
 |---|---|
-| empty (default) | `fetch` POST to `https://formsubmit.co/ajax/rdairway@gmail.com`, inline success / error message. |
-| any URL (FormSubmit alias, Formspree, …) | Same, posted to that URL instead. A `https://formspree.io/f/<id>` URL switches the spam trap to Formspree's `_gotcha` field and drops the FormSubmit-only fields. |
+| empty (default) | `fetch` POST to `site.formEndpoint` (Formspree), inline success / error message. |
+| any URL (another Formspree form, `https://formsubmit.co/ajax/<email>`, …) | Same, posted to that URL instead. FormSubmit-only fields (`_template`, `_next`, `_captcha`, `_honey` honeypot) are sent only to non-Formspree URLs. |
 | `mailto` | Submitting opens the visitor's email app with a pre-filled message to rdairway@gmail.com. |
 
 Locally: copy `.env.example` to `.env` and set the value. In CI: add a repository

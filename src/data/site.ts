@@ -18,6 +18,8 @@ export const site = {
   phoneTel: '+19143731687',
   phoneE164: '+1-914-373-1687',
   email: 'rdairway@gmail.com',
+  /** Contact form endpoint (Formspree). The destination inbox is set in the Formspree dashboard. */
+  formEndpoint: 'https://formspree.io/f/xpprwrpz',
   // Address is hidden site-wide until the new office lease is signed. Update the fields
   // below to the new address and set showAddress: true to show it everywhere again.
   showAddress: false,

@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Optional contact-form endpoint override. Set under Settings → Secrets and
-      # variables → Actions → Variables. Empty = FormSubmit → rdairway@gmail.com.
+      # variables → Actions → Variables. Empty = Formspree form in src/data/site.ts.
       PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
       ASTRO_TELEMETRY_DISABLED: 1
     steps:
