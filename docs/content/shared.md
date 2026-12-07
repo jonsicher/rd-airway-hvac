@@ -10,8 +10,8 @@ All facts below are copied from the old site. Use the CANONICAL values everywher
 | Short name | R.D. Airway | |
 | Phone (display) | (914) 373-1687 | `tel:9143731687`. Old site ALSO shows "917-373-1687" in 3 places (About header, HVAC body x3, Contact `tel:` href) — this is a typo (914 is the Westchester area code and is used in every footer/contact block). Use 914 everywhere. |
 | Phone (E.164) | +1-914-373-1687 | |
-| Email | rdairway@gmail.com | Shown in the header top bar on every page (the old `<a>` had no `mailto:` href — broken). Policies use the same address. |
-| Mailing address | PO BOX 340, Verplanck, NY 10596 | Used on Home footer (© 2024 version), About, HVAC, Reviews, Contact, Privacy. Owner confirmed (Nov 2026): the only address is PO BOX 340, Verplanck, NY 10596; the only email is rdairway@gmail.com; maps centre on Verplanck, NY. |
+| Email | rdairwayhvac@gmail.com | Shown in the header top bar on every page (the old `<a>` had no `mailto:` href — broken). Policies use the same address. |
+| Mailing address | PO BOX 340, Verplanck, NY 10596 | Used on Home footer (© 2024 version), About, HVAC, Reviews, Contact, Privacy. Owner confirmed (Nov 2026): the only address is PO BOX 340, Verplanck, NY 10596; the only email is rdairwayhvac@gmail.com; maps centre on Verplanck, NY. |
 | Service area (list) | Westchester County · Putnam County · Connecticut | From Home "Proudly serving your neighborhood." |
 | Service area (sentence) | Proudly serving Westchester County, NY and the Greater Hudson Valley | From About/HVAC/Reviews contact band |
 | Hours | Available Weekdays and Weekends | No clock hours given anywhere — do not invent. |
@@ -24,7 +24,7 @@ All facts below are copied from the old site. Use the CANONICAL values everywher
 | Domain | rdairwayhvac.com | `public/CNAME` |
 
 ## Old header (identical on all pages)
-- Top bar: envelope icon + "rdairway@gmail.com" | phone icon + "914-373-1687"
+- Top bar: envelope icon + "rdairwayhvac@gmail.com" | phone icon + "914-373-1687"
 - Logo (rd-2.png → `/images/logo-rd-airway.png`, 750×250, transparent PNG; trimmed variant `logo-rd-airway-trimmed.png` 650×248)
 - Nav: About Us · HVAC (dropdown → Maintenance) · Reviews · Contact Us
 - CTA button: "Schedule Now" (home, red) / "REQUEST SERVICE" (inner pages, yellow) → /contact-us/

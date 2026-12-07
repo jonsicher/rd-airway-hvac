@@ -55,7 +55,7 @@ selected. The free plan allows 50 submissions a month.
 
 If sending fails (service down, rejected, offline), the error message offers a
 **"Send it by email instead"** button that opens the visitor's email app with their request
-pre-filled, addressed to `site.email` (rdairway@gmail.com).
+pre-filled, addressed to `site.email` (rdairwayhvac@gmail.com).
 
 (The site previously used FormSubmit, which went down in December 2026.)
 
@@ -63,7 +63,7 @@ pre-filled, addressed to `site.email` (rdairway@gmail.com).
 |---|---|
 | empty (default) | `fetch` POST to `site.formEndpoint` (Formspree), inline success / error message. |
 | any URL (another Formspree form, `https://formsubmit.co/ajax/<email>`, …) | Same, posted to that URL instead. FormSubmit-only fields (`_template`, `_next`, `_captcha`, `_honey` honeypot) are sent only to non-Formspree URLs. |
-| `mailto` | Submitting opens the visitor's email app with a pre-filled message to rdairway@gmail.com. |
+| `mailto` | Submitting opens the visitor's email app with a pre-filled message to rdairwayhvac@gmail.com. |
 
 Locally: copy `.env.example` to `.env` and set the value. In CI: add a repository
 **variable** (not a secret — it is public in the built HTML) named `PUBLIC_FORM_ENDPOINT`

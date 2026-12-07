@@ -20,7 +20,7 @@ Required flags were not visible in markup; make Name, Email/Phone (at least one)
 - "Contact Us"
 - "PO BOX 340" / "Verplanck, NY, 10596"
 - "Request Your Appointment"
-- Other facts to show (from About/HVAC contact band): "Proudly serving Westchester County, NY and the Greater Hudson Valley" · "HOURS: Available Weekdays and Weekends" · email rdairway@gmail.com
+- Other facts to show (from About/HVAC contact band): "Proudly serving Westchester County, NY and the Greater Hudson Valley" · "HOURS: Available Weekdays and Weekends" · email rdairwayhvac@gmail.com
 
 ## New page spec
 1. PageHero: eyebrow "Contact", h1 "Request Your Appointment", sub "Call today or send us a message — we're available weekdays and weekends."

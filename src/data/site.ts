@@ -17,7 +17,7 @@ export const site = {
   phoneDisplay: '(914) 373-1687',
   phoneTel: '+19143731687',
   phoneE164: '+1-914-373-1687',
-  email: 'rdairway@gmail.com',
+  email: 'rdairwayhvac@gmail.com',
   /** Contact form endpoint (Formspree). The destination inbox is set in the Formspree dashboard. */
   formEndpoint: 'https://formspree.io/f/maejnjod',
   // Address is hidden site-wide until the new office lease is signed. Update the fields

@@ -128,7 +128,7 @@ Dropped: `/privacy-policy-2/` (duplicate), `/service-offer/` (orphan Typeform), 
 ```ts
 export const site = {
   name: 'R.D. Airway HVAC', legalName: 'R.D. Airway HVAC, LLC', domain: 'https://rdairwayhvac.com',
-  phoneDisplay: '(914) 373-1687', phoneTel: '+19143731687', email: 'rdairway@gmail.com',
+  phoneDisplay: '(914) 373-1687', phoneTel: '+19143731687', email: 'rdairwayhvac@gmail.com',
   address: { poBox: 'PO BOX 340', city: 'Verplanck', state: 'NY', zip: '10596' },
   serviceAreas: ['Westchester County', 'Putnam County', 'Connecticut'],
   serviceAreaSentence: 'Proudly serving Westchester County, NY and the Greater Hudson Valley',
@@ -202,7 +202,7 @@ New behaviour (`ContactForm.astro` + ≤ 80 lines vanilla JS):
 - Markup: `<form method="POST" action={endpoint || '#'} novalidate data-endpoint={endpoint}>` with fields `name` (required), `email` (required, type=email), `phone` (type=tel, `inputmode=tel`, `autocomplete=tel`), `customer_type` (select, same 3 options, first selected), `message` (required textarea), hidden `_subject` = "Website request from {name}" (Formspree convention), honeypot `<input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">`.
 - `endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT` (e.g. `https://formspree.io/f/xxxx`). When set: on submit, `fetch(endpoint, { method:'POST', headers:{Accept:'application/json'}, body: new FormData(form) })`; show inline success/error states (`aria-live="polite"`); disable the button while sending. If JS is unavailable, the native POST to the endpoint still works (Formspree handles it).
 - **Update:** the shipped form defaults to FormSubmit (`https://formsubmit.co/ajax/rdairway@gmail.com`, honeypot `_honey`) — see README "Contact form".
-- When NOT set (fallback): submit handler builds `mailto:rdairway@gmail.com?subject=Website%20request%20from%20{name}&body={encoded fields}` and sets `window.location`; show note under the form: "This opens your email app. Prefer to call? (914) 373-1687."
+- When NOT set (fallback): submit handler builds `mailto:rdairwayhvac@gmail.com?subject=Website%20request%20from%20{name}&body={encoded fields}` and sets `window.location`; show note under the form: "This opens your email app. Prefer to call? (914) 373-1687."
 - Client validation with helpful inline messages; never block on phone.
 - `.env.example`: `PUBLIC_FORM_ENDPOINT=` with a comment. README documents setting it in GitHub Actions as a repository variable (`vars.PUBLIC_FORM_ENDPOINT`) passed to the build env in deploy.yml.
 
@@ -246,7 +246,7 @@ Plus `public/CNAME` = `rdairwayhvac.com`. README: point the domain's A/ALIAS rec
 - Home service cards contained **Lorem ipsum** → replaced with real intros from the HVAC page.
 - `/maintenance/` was an exact duplicate of `/hvac/` → rebuilt as a real maintenance page from existing Routine Service copy.
 - Phone typo **917**-373-1687 in 3 places (should be 914). Header email link and all social icons had **no href**.
-- Owner confirmed (Nov 2026): the only address is PO BOX 340, Verplanck, NY 10596; the only email is rdairway@gmail.com; maps centre on Verplanck, NY.
+- Owner confirmed (Nov 2026): the only address is PO BOX 340, Verplanck, NY 10596; the only email is rdairway@gmail.com; maps centre on Verplanck, NY. **Update (Dec 2026):** the site email is now rdairwayhvac@gmail.com (owner's other address, also the Formspree destination).
 - Privacy Policy and Terms are **Shopify boilerplate**; Terms names another company ("Sellsvoice") and an online store. Kept verbatim per the content rule; owner should replace.
 - Orphan `/service-offer/` Typeform quiz and default "Hello world!" blog post → dropped. "Blog"/"News" footer links → dropped.
 - No favicon, no meta descriptions, no Open Graph, no structured data on the old site.
